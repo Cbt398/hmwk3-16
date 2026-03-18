@@ -1,0 +1,70 @@
+﻿@using hmwk3_16.Models
+@model CarViewModel
+
+<div class="min-vh-100 d-flex align-items-center justify-content-center bg-light">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-body p-4">
+                <h4 class="card-title text-center fw-bold mb-1">Add a Car</h4>
+                <p class="text-center text-muted small mb-4">Fill in the details below</p>
+
+                <form method="post" action="/home/addcar">
+                    <div class="row g-3">
+
+                        <div class="col-6">
+                            <input type="text" class="form-control" placeholder="Make"
+                                   name="Make" id="make" />
+                        </div>
+
+                        <div class="col-6">
+                            <input type="text" class="form-control" placeholder="Model"
+                                   name="Model" id="model" />
+                        </div>
+
+                        <div class="col-6">
+                            <input type="text" class="form-control" placeholder="Year"
+                                   name="Year" id="year" />
+                        </div>
+
+                        <div class="col-6">
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="text" class="form-control" placeholder="Price"
+                                       name="Price" id="price" />
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <select class="form-select" name="CarType" id="carTypeSelect">
+                                @foreach (var type in Enum.GetValues(typeof(CarType)))
+                                {
+                                    <option value="@type">@type</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox"
+                                       name="LeatherSeats" value="true" id="leatherSeatsCheck" />
+                                <label class="form-check-label" for="leatherSeatsCheck">
+                                    Leather Seats
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="col-12 d-grid mt-2">
+                            <button class="btn btn-primary btn-lg rounded-3" disabled>
+                                Save Car
+                            </button>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/js/car.js"></script>
+}

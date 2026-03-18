@@ -1,0 +1,56 @@
+﻿@using hmwk3_16.Models
+@model CarViewModel
+
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <a href="/home/addcar" class="btn btn-primary">Add Car</a>
+        <table class="table table-hover table-striped table-bordered">
+            <tr>
+                <th>Make</th>
+                <th>Model</th>
+                <th>
+                    Year
+                    @if (Model.Sort == "asc")
+                    {
+                        <a href="/home/index?sort=desc">
+                            <i class="bi bi-arrow-down-circle-fill text-danger"></i>
+                        </a>
+                    }
+                    else
+                    {
+                        <a href="/home/index?sort=asc">
+                            <i class="bi bi-arrow-up-circle-fill text-success"></i>
+                        </a>
+                    }
+                </th>
+                <th>Price</th>
+                <th>Car Type</th>
+                <th>Leather Seats</th>
+            </tr>
+
+            @foreach (Car car in Model.Cars)
+            {
+                <tr>
+                    <td>@car.Make</td>
+                    <td>@car.Model</td>
+                    <td>@car.Year</td>
+                    <td>@car.Price.ToString("C")</td>
+                    <td>@car.CarType</td>
+
+                    <td class="text-center">
+                        @if (car.LeatherSeats)
+                        {
+                            <i class="bi bi-check-circle-fill text-success"></i>
+                        }
+                        else
+                        {
+                            <i class="bi bi-x-circle-fill text-danger"></i>
+                        }
+                    </td>
+                </tr>
+
+            }
+        </table>
+    </div>
+</div>
